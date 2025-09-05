@@ -1,0 +1,139 @@
+[gd_scene load_steps=12 format=3 uid="uid://f74qx6akabu4"]
+
+[ext_resource type="FontFile" uid="uid://cly2wgmlthw6r" path="res://fonts/Whocats.ttf" id="1_27ssl"]
+[ext_resource type="FontFile" uid="uid://dm6sim2mpxi8w" path="res://fonts/Whocats.otf" id="1_q1uij"]
+[ext_resource type="Script" path="res://start button.gd" id="2_2lrw0"]
+[ext_resource type="AudioStream" uid="uid://b7d1uwrxjandi" path="res://Audio files/8-bit-background-music-for-arcade-game-come-on-mario-164702.mp3" id="4_j37yl"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uwd2o"]
+bg_color = Color(0.968627, 0.364706, 0.435294, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.8, 0.8, 1, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s5vob"]
+bg_color = Color(0.258824, 0.607843, 1, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.8, 0.258824, 0.8, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="Theme" id="Theme_h47o2"]
+default_font = ExtResource("1_27ssl")
+default_font_size = 50
+Button/colors/font_color = Color(0.87451, 0.454902, 0.87451, 1)
+Button/colors/font_hover_color = Color(0, 0.94902, 0.94902, 1)
+Button/colors/font_pressed_color = Color(1, 0.313726, 0, 1)
+Button/colors/icon_normal_color = Color(0, 1, 1, 1)
+Button/colors/icon_pressed_color = Color(0.478431, 1, 0.027451, 1)
+Button/styles/hover = SubResource("StyleBoxFlat_uwd2o")
+Button/styles/normal = SubResource("StyleBoxFlat_s5vob")
+
+[sub_resource type="Theme" id="Theme_mevyy"]
+default_font = ExtResource("1_q1uij")
+default_font_size = 100
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_un6uw"]
+bg_color = Color(0.709804, 0.580392, 0.333333, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.8, 0.8, 0.384314, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1fghj"]
+bg_color = Color(0.345098, 0.690196, 0.376471, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="Theme" id="Theme_77nb7"]
+default_font = ExtResource("1_27ssl")
+default_font_size = 50
+Button/styles/hover = SubResource("StyleBoxFlat_un6uw")
+Button/styles/normal = SubResource("StyleBoxFlat_1fghj")
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.00028
+anchor_bottom = 1.00027
+offset_right = -0.320007
+offset_bottom = -0.175995
+color = Color(0.34902, 0.196078, 0.72549, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="start button" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.361278
+anchor_top = 0.494124
+anchor_right = 0.618333
+anchor_bottom = 0.666852
+offset_left = -0.192017
+offset_top = -0.192047
+offset_right = -0.320007
+offset_bottom = -0.120056
+mouse_default_cursor_shape = 2
+theme = SubResource("Theme_h47o2")
+text = "Start"
+script = ExtResource("2_2lrw0")
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0416667
+anchor_top = 0.135802
+anchor_right = 0.961472
+anchor_bottom = 0.30379
+offset_right = 0.383972
+offset_bottom = 0.143982
+theme = SubResource("Theme_mevyy")
+text = "The Paper Airplane"
+metadata/_edit_use_anchors_ = true
+
+[node name="help" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.361111
+anchor_top = 0.740741
+anchor_right = 0.618389
+anchor_bottom = 0.901506
+offset_right = -0.384003
+offset_bottom = -0.176003
+mouse_default_cursor_shape = 2
+theme = SubResource("Theme_77nb7")
+text = "Help"
+metadata/_edit_use_anchors_ = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_j37yl")
+autoplay = true
+
+[connection signal="pressed" from="start button" to="start button" method="_on_pressed"]
+[connection signal="pressed" from="help" to="start button" method="_on_help_pressed"]

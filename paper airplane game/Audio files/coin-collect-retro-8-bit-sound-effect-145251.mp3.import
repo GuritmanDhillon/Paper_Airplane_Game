@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://805b6xolx54b"
+path="res://.godot/imported/coin-collect-retro-8-bit-sound-effect-145251.mp3-0da95ea5453d7ac7a55bea1992fa5c90.mp3str"
+
+[deps]
+
+source_file="res://Audio files/coin-collect-retro-8-bit-sound-effect-145251.mp3"
+dest_files=["res://.godot/imported/coin-collect-retro-8-bit-sound-effect-145251.mp3-0da95ea5453d7ac7a55bea1992fa5c90.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,168 @@
+[gd_scene load_steps=11 format=3 uid="uid://cc8oe58a4x65l"]
+
+[ext_resource type="Script" path="res://win screen.gd" id="1_e2h5j"]
+[ext_resource type="AudioStream" uid="uid://b7d1uwrxjandi" path="res://Audio files/8-bit-background-music-for-arcade-game-come-on-mario-164702.mp3" id="2_3iwuc"]
+
+[sub_resource type="Theme" id="Theme_sdlu5"]
+default_font_size = 100
+
+[sub_resource type="Theme" id="Theme_qeqrn"]
+default_font_size = 50
+
+[sub_resource type="Theme" id="Theme_v0je7"]
+default_font_size = 50
+
+[sub_resource type="Theme" id="Theme_hctsb"]
+default_font_size = 100
+
+[sub_resource type="Theme" id="Theme_bmf8e"]
+default_font_size = 50
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_04njf"]
+bg_color = Color(0.247059, 0.698039, 0.458824, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_blend = true
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s0mbn"]
+bg_color = Color(0.901961, 0, 0, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_blend = true
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="Theme" id="Theme_20mdm"]
+default_font_size = 30
+Button/styles/hover = SubResource("StyleBoxFlat_04njf")
+Button/styles/normal = SubResource("StyleBoxFlat_s0mbn")
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_e2h5j")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = -576.0
+offset_top = -328.0
+offset_right = 576.0
+offset_bottom = 3720.0
+color = Color(0, 0, 0, 1)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Camera2D"]
+position = Vector2(0, -520)
+emitting = false
+amount = 500
+lifetime = 2.5
+emission_shape = 3
+emission_rect_extents = Vector2(700, 0)
+scale_amount_min = 0.0
+scale_amount_max = 9.0
+color = Color(0.392157, 1, 1, 1)
+hue_variation_min = -0.63
+hue_variation_max = 1.0
+
+[node name="text" type="Node2D" parent="."]
+
+[node name="WinText" type="Label" parent="text"]
+offset_left = -192.0
+offset_top = -272.0
+offset_right = 231.0
+offset_bottom = -135.0
+theme = SubResource("Theme_sdlu5")
+text = "You Win!"
+
+[node name="WithHelp" type="Label" parent="text"]
+offset_left = -256.0
+offset_right = 288.0
+offset_bottom = 152.0
+theme = SubResource("Theme_qeqrn")
+text = "Made with the help of:"
+
+[node name="Label2" type="Label" parent="text"]
+offset_left = -544.0
+offset_top = 312.0
+offset_right = 544.0
+offset_bottom = 2181.0
+theme = SubResource("Theme_v0je7")
+text = "Benson, T. (n.d.). Inclination Effects on Drag. NASA. Retrieved April 5, 2024, from https://www.grc.nasa.gov/www/k-12/VirtualAero/BottleRocket/airplane/inclind.html
+
+Bernoulli's Principle. (n.d.). SKYbrary. Retrieved April 5, 2024, from https://skybrary.aero/articles/bernoullis-principle
+
+The Efficient Engineer. (n.d.). Understanding Bernoulli's Equation. Youtube. https://youtu.be/DW4rItB20h4?si=l5qQ11e4hyFHKITP
+
+Schlüte, J. U. (2012, November 15). Aerodynamic study of the dart paper airplane for micro air vehicle application. Sage Journals. Retrieved April 5, 2024, from https://journals.sagepub.com/share/XCUQKQ7MFCXYFCXXVDYP?target=10.1177/0954410013476778
+
+The Science Behind Paper Airplanes. (n.d.). Jaco Aerospace. Retrieved April 5, 2024, from https://www.e-aircraftsupply.com/the-science-behind-paper-airplanes/
+
+All assets were free use or hand made"
+autowrap_mode = 3
+
+[node name="Label3" type="Label" parent="text"]
+offset_left = -536.0
+offset_top = 3104.0
+offset_right = 535.0
+offset_bottom = 3296.0
+theme = SubResource("Theme_hctsb")
+text = "Thank you for playing!"
+
+[node name="Label4" type="Label" parent="text"]
+offset_left = -224.0
+offset_top = 2408.0
+offset_right = 131.0
+offset_bottom = 2703.0
+theme = SubResource("Theme_bmf8e")
+text = "And of course
+Made by:
+Guritman Dhillon
+Wadood Syed
+Harshmeet Chawla"
+horizontal_alignment = 1
+
+[node name="Title timer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+autostart = true
+
+[node name="Help timer" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true
+autostart = true
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 5.0
+one_shot = true
+autostart = true
+
+[node name="Timer2" type="Timer" parent="."]
+wait_time = 20.0
+one_shot = true
+autostart = true
+
+[node name="Button" type="Button" parent="."]
+offset_left = -80.0
+offset_top = 3384.0
+offset_right = 104.0
+offset_bottom = 3456.0
+theme = SubResource("Theme_20mdm")
+text = "Quit"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_3iwuc")
+autoplay = true
+
+[connection signal="timeout" from="Title timer" to="." method="_on_title_timer_timeout"]
+[connection signal="timeout" from="Help timer" to="." method="_on_help_timer_timeout"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="Timer2" to="." method="_on_timer_2_timeout"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

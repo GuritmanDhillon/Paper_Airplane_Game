@@ -1,0 +1,141 @@
+[gd_scene load_steps=14 format=3 uid="uid://cggb62422rdui"]
+
+[ext_resource type="FontFile" uid="uid://18fpqe6uttj2" path="res://fonts/Bebas-Regular.otf" id="1_11xpq"]
+[ext_resource type="PackedScene" uid="uid://cpppcqs7tf4si" path="res://text box.tscn" id="2_8c0i7"]
+[ext_resource type="Texture2D" uid="uid://db2r1dv68wmj6" path="res://textures/paper plane pixelated.png" id="3_ptlsd"]
+[ext_resource type="Script" path="res://SkyBackground.gd" id="4_ri40n"]
+[ext_resource type="Texture2D" uid="uid://bj61dhs248qj" path="res://textures/background (w clouds).png" id="5_g80jq"]
+[ext_resource type="FontFile" uid="uid://cly2wgmlthw6r" path="res://fonts/Whocats.ttf" id="6_8trgn"]
+[ext_resource type="Script" path="res://BackButton.gd" id="7_wyohy"]
+[ext_resource type="AudioStream" uid="uid://2hf50on334v6" path="res://Audio files/elevator-music-bossa-nova-background-music-version-60s-10900.mp3" id="8_e3n2e"]
+
+[sub_resource type="Theme" id="Theme_37vl7"]
+default_font = ExtResource("1_11xpq")
+default_font_size = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_06ui4"]
+bg_color = Color(0.223529, 0.701961, 0.411765, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.8, 0.192157, 0, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0v2kp"]
+bg_color = Color(0.223529, 0.701961, 0.411765, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3fim3"]
+bg_color = Color(0.8, 0.192157, 0, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="Theme" id="Theme_7414b"]
+default_font = ExtResource("6_8trgn")
+default_font_size = 30
+Button/colors/font_hover_color = Color(0.345098, 1, 0.72549, 1)
+Button/styles/hover = SubResource("StyleBoxFlat_06ui4")
+Button/styles/normal = SubResource("StyleBoxFlat_0v2kp")
+Button/styles/pressed = SubResource("StyleBoxFlat_3fim3")
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.243056
+anchor_top = 0.148148
+anchor_right = 0.743056
+anchor_bottom = 0.531222
+offset_bottom = -0.23201
+theme = SubResource("Theme_37vl7")
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+text = "How to play: use the left and right arrow keys to move left and right. Press the up arrow key to jump
+
+Hit boxes with your head to display information (make sure to hit them multiple times to see everything as some boxes also contain pictures)"
+scroll_active = false
+metadata/_edit_use_anchors_ = true
+
+[node name="text box" parent="." instance=ExtResource("2_8c0i7")]
+position = Vector2(392, 536)
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.131944
+anchor_top = 0.62963
+anchor_right = 0.592826
+anchor_bottom = 0.68558
+offset_right = 0.0639954
+offset_bottom = -0.256012
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_11xpq")
+theme_override_font_sizes/font_size = 30
+text = "hit boxes with your head to display information"
+metadata/_edit_use_anchors_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(904, 504)
+scale = Vector2(0.210937, 0.203125)
+texture = ExtResource("3_ptlsd")
+
+[node name="Label2" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.6875
+anchor_top = 0.62963
+anchor_right = 0.91
+anchor_bottom = 0.684691
+offset_right = -0.32
+offset_bottom = 0.32
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_11xpq")
+theme_override_font_sizes/font_size = 30
+text = "This is your character!"
+metadata/_edit_use_anchors_ = true
+
+[node name="SkyBackground" type="ParallaxBackground" parent="."]
+script = ExtResource("4_ri40n")
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="SkyBackground"]
+motion_mirroring = Vector2(1500, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="SkyBackground/ParallaxLayer"]
+position = Vector2(576, 352)
+texture = ExtResource("5_g80jq")
+
+[node name="BackButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0277778
+anchor_top = 0.82716
+anchor_right = 0.145889
+anchor_bottom = 0.950272
+offset_right = -0.0640001
+offset_bottom = 0.224
+mouse_default_cursor_shape = 2
+theme = SubResource("Theme_7414b")
+text = "BACK"
+script = ExtResource("7_wyohy")
+metadata/_edit_use_anchors_ = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_e3n2e")
+autoplay = true
+
+[connection signal="pressed" from="BackButton" to="BackButton" method="_on_pressed"]

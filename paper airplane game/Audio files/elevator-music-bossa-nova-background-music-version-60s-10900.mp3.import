@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://2hf50on334v6"
+path="res://.godot/imported/elevator-music-bossa-nova-background-music-version-60s-10900.mp3-bf2ff8f8e720bcaf800f4db2eafdfa3b.mp3str"
+
+[deps]
+
+source_file="res://Audio files/elevator-music-bossa-nova-background-music-version-60s-10900.mp3"
+dest_files=["res://.godot/imported/elevator-music-bossa-nova-background-music-version-60s-10900.mp3-bf2ff8f8e720bcaf800f4db2eafdfa3b.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4
